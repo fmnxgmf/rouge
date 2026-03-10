@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bqm8xvj5ywxqy"]
+
+[ext_resource type="Script" path="res://scripts/entities/player.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://player_idle" path="res://assets/sprites/player/player_idle.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(16, 16)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 8)
+shape = SubResource("1")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(8, 8)
+zoom = Vector2(2, 2)

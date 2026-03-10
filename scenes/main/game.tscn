@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://ce7jg06vl0dii"]
+
+[ext_resource type="Script" path="res://scenes/main/game.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dhud1234568aa" path="res://scenes/ui/hud.tscn" id="2"]
+
+[node name="Game" type="Node2D" groups=["game"]]
+script = ExtResource("1")
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="TileMap" type="TileMap" parent="Level"]
+format = 2
+
+[node name="Player" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Enemies" type="Node2D" parent="."]
+z_index = 1
+
+[node name="HUD" parent="." instance=ExtResource("2")]
